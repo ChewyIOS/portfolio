@@ -209,7 +209,7 @@ footer {
 }
 
 /* MOBILE RESPONSIVE */
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   nav {
     padding: 16px 20px;
      font-size: 10px;
@@ -227,6 +227,7 @@ footer {
     padding: 10px 15px;
   }
 }
+
 
 
 
