@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Computer Science</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <strong>Aldrin John Amir T. Chua</strong>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <img src="Images/profile.jpg" alt="profile picture" class="profile-pic">
+
+<header>
+  <div>
+    <h1>Software Developer</h1>
+    <p>Building simple, clean, and reliable software.</p>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <h2>About</h2>
+  <p>
+    I am a Computer Science student interested in software development,
+    problem solving, and clean system design.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML & CSS</div>
+    <div class="skill">Python</div>
+    <div class="skill">C++</div>
+    <div class="skill">Java</div>
+    <div class="skill">SQL & Databases</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h3>Hotel Management System</h3>
+      <p>Win32 C++ application for room tracking and reservations.</p>
+    </div>
+    <div class="project">
+      <h3>Number System Converter</h3>
+      <p>Python program for number system conversions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  Facebook: <a  href="https://www.facebook.com/aldrinchua01">Aldrin Chua<br></a>
+  Instagram: <a  href="https://www.instagram.com/chewy_chuables/">chewy_chuables<br></a>
+  Email: <a href="mailto:ajatchua@gmail.com">ajatchua@gmail.com </a>
+</section>
+
+<footer>
+  © 2026 Aldrin — Computer Science Portfolio
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+
+  const reveal = () => {
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < window.innerHeight - 120) {
+        section.classList.add('show');
+      }
+    });
+  };
+
+  window.addEventListener('scroll', reveal);
+  reveal();
+</script>
+
+</body>
+</html>
