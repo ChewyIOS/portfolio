@@ -37,7 +37,7 @@ nav a {
   position: relative;
   text-decoration: none;
   color: #111;
-  margin-left: 20px;
+  margin-left: 10px;
   font-size: 14px;
   font-weight: 500;
 }
@@ -223,3 +223,4 @@ footer {
     padding: 10px 15px;
   }
 }
+
