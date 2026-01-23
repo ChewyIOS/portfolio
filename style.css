@@ -208,17 +208,16 @@ footer {
   transform: translateY(0);
 }
 
-/* MOBILE RESPONSIVE */
 @media (max-width: 600px) {
   nav {
     padding: 16px 20px;
-     font-size: 10px;
   }
    nav a {
-      font-size: 10px;
-   }
+    margin-left: 10px;
+    font-size: 10px;
+  }
   .hero h1 {
-    font-size: 20px;
+    font-size: 28px;
   }
   section {
     padding: 60px 20px;
