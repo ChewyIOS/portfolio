@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Aldrin Chua | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav>
-  <strong>Aldrin John Amir T. Chua</strong>
-  <div>
+  <strong class="brand">Aldrin Chua</strong>
+  <div class="nav-links">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
@@ -19,55 +19,82 @@
   </div>
 </nav>
 
-<section class="hero">
+<section class="hero fade" id="home">
   <div class="hero-content">
-    <img src="./profile.JPG" alt="profile picture" class="profile-pic">
+    <img src="./profile.JPG" alt="Aldrin Chua profile picture" class="profile-pic">
 
-<header>
-  <div>
-    <h1>Software Developer</h1>
-    <p>Building simple, clean, and reliable software.</p>
+    <header>
+      <p class="intro">Hello, I am</p>
+      <h1>Aldrin John Amir T. Chua</h1>
+      <p>Software Developer focused on building simple, clean, and reliable software.</p>
+    </header>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-secondary" href="mailto:ajatchua@gmail.com">Let's Connect</a>
+    </div>
   </div>
-</header>
+</section>
 
-<section id="about" class="about">
+<section id="about" class="about fade">
   <h2>About</h2>
   <p>
     I am a Computer Science student interested in software development,
-    problem solving, and clean system design.
+    problem solving, and clean system design. I enjoy turning ideas into
+    practical systems that are easy to use and maintain.
   </p>
 </section>
 
-<section id="skills">
+<section id="skills" class="fade">
   <h2>Skills</h2>
   <div class="skills">
-    <div class="skill">HTML & CSS</div>
-    <div class="skill">Python</div>
-    <div class="skill">C++</div>
-    <div class="skill">Java</div>
-    <div class="skill">SQL & Databases</div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML logo">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS logo">
+      <span>HTML &amp; CSS</span>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo">
+      <span>Python</span>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo">
+      <span>C++</span>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo">
+      <span>Java</span>
+    </div>
+    <div class="skill">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL database logo">
+      <span>SQL &amp; Databases</span>
+    </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="projects" class="fade">
   <h2>Projects</h2>
   <div class="projects">
-    <div class="project">
+    <article class="project">
+      <p class="project-type">Desktop App</p>
       <h3>Hotel Management System</h3>
-      <p>Win32 C++ application for room tracking and reservations.</p>
-    </div>
-    <div class="project">
+      <p>Win32 C++ application for room tracking, guest records, and reservations.</p>
+    </article>
+    <article class="project">
+      <p class="project-type">Utility Tool</p>
       <h3>Number System Converter</h3>
-      <p>Python program for number system conversions.</p>
-    </div>
+      <p>Python program for converting binary, decimal, octal, and hexadecimal values.</p>
+    </article>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="contact" class="contact fade">
   <h2>Contact</h2>
-  Facebook: <a  href="https://www.facebook.com/aldrinchua01">Aldrin Chua<br></a>
-  Instagram: <a  href="https://www.instagram.com/chewy_chuables/">chewy_chuables<br></a>
-  Email: <a href="mailto:ajatchua@gmail.com">ajatchua@gmail.com </a>
+  <div class="contact-list">
+    <p><strong>Facebook:</strong> <a href="https://www.facebook.com/aldrinchua01" target="_blank" rel="noreferrer">Aldrin Chua</a></p>
+    <p><strong>Instagram:</strong> <a href="https://www.instagram.com/chewy_chuables/" target="_blank" rel="noreferrer">@chewy_chuables</a></p>
+    <p><strong>Email:</strong> <a href="mailto:ajatchua@gmail.com">ajatchua@gmail.com</a></p>
+  </div>
 </section>
 
 <footer>
@@ -75,24 +102,18 @@
 </footer>
 
 <script>
-  const sections = document.querySelectorAll('section');
+  const sections = document.querySelectorAll('.fade');
 
-  const reveal = () => {
-    sections.forEach(section => {
-      const top = section.getBoundingClientRect().top;
-      if (top < window.innerHeight - 120) {
-        section.classList.add('show');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
       }
     });
-  };
+  }, { threshold: 0.15 });
 
-  window.addEventListener('scroll', reveal);
-  reveal();
+  sections.forEach(section => observer.observe(section));
 </script>
 
 </body>
 </html>
-
-
-
-
